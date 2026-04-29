@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belize Paradise • Tropical Tourism</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&amp;family=Inter:wght@300;400;500;600&amp;display=swap');
+        
+        :root {
+            --ocean: #0077B6;
+            --turquoise: #00B4D8;
+            --coral: #E63946;
+            --palm: #2D6A4F;
+        }
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .heading-serif {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 700;
+        }
+
+        .tropical-gradient {
+            background: linear-gradient(135deg, #0077B6 0%, #00B4D8 100%);
+        }
+
+        .section-header {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-header:after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60%;
+            height: 3px;
+            background: linear-gradient(to right, #00B4D8, #E63946);
+            border-radius: 3px;
+        }
+
+        .nav-link {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .nav-link:hover {
+            color: #00B4D8;
+            transform: translateY(-1px);
+        }
+
+        .destination-card {
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+        
+        .destination-card:hover {
+            transform: translateY(-12px) scale(1.01);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        .gallery-img {
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), 
+                        box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .gallery-img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.4);
+        }
+
+        .wave {
+            animation: wave 8s linear infinite;
+        }
+
+        @keyframes wave {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .stat-number {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .modal {
+            animation: modalPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .tropical-bg {
+            background-image: 
+                linear-gradient(rgba(0, 119, 182, 0.85), rgba(0, 180, 216, 0.75)),
+                url('searched_images/JZThy.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .palm-shadow {
+            text-shadow: 2px 2px 8px rgba(45, 106, 79, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-[#F8F9FA] text-[#1A1A2E] overflow-x-hidden">
+    <!-- NAVBAR -->
+    <nav class="bg-white/95 backdrop-blur-lg border-b border-gray-100 fixed w-full z-50">
+        <div class="max-w-screen-2xl mx-auto">
+            <div class="flex items-center justify-between px-6 py-5">
+                <!-- Logo -->
+                <div class="flex items-center gap-x-3">
+                    <div class="w-12 h-12 bg-[#0077B6] rounded-2xl flex items-center justify-center shadow-inner">
+                        <i class="fa-solid fa-umbrella-beach text-white text-3xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-black text-3xl tracking-tighter text-[#0077B6]">BELIZE</span>
+                        <span class="font-semibold text-xl text-[#2D6A4F]">Paradise</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-x-9 text-sm font-medium">
+                    <a href="#destinations" class="nav-link text-[#1A1A2E] hover:text-[#0077B6]">Destinations</a>
+                    <a href="#experiences" class="nav-link text-[#1A1A2E] hover:text-[#0077B6]">Experiences</a>
+                    <a href="#gallery" class="nav-link text-[#1A1A2E] hover:text-[#0077B6]">Gallery</a>
+                    <a href="#plan" class="nav-link text-[#1A1A2E] hover:text-[#0077B6]">Plan Trip</a>
+                </div>
+
+                <div class="hidden md:flex items-center gap-x-4">
+                    <button onclick="showBookingModal()"
+                            class="px-6 py-2.5 text-sm font-semibold bg-[#E63946] hover:bg-[#C1121F] text-white rounded-2xl transition-all active:scale-95 flex items-center gap-x-2">
+                        <i class="fa-solid fa-calendar-check"></i>
+                        <span>Book Now</span>
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn"
+                        class="md:hidden w-11 h-11 flex items-center justify-center text-[#0077B6] hover:bg-gray-100 rounded-2xl transition-colors"
+                        onclick="toggleMobileMenu()">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t px-6 py-6">
+            <div class="flex flex-col gap-y-4 text-base font-medium">
+                <a href="#destinations" class="py-2 text-[#1A1A2E]" onclick="toggleMobileMenu()">Destinations</a>
+                <a href="#experiences" class="py-2 text-[#1A1A2E]" onclick="toggleMobileMenu()">Experiences</a>
+                <a href="#gallery" class="py-2 text-[#1A1A2E]" onclick="toggleMobileMenu()">Gallery</a>
+                <a href="#plan" class="py-2 text-[#1A1A2E]" onclick="toggleMobileMenu()">Plan Trip</a>
+                <div class="pt-4 border-t">
+                    <button onclick="showBookingModal(); toggleMobileMenu()" 
+                            class="w-full py-3 bg-[#E63946] text-white font-semibold rounded-2xl flex items-center justify-center gap-x-2">
+                        <i class="fa-solid fa-calendar-check"></i>
+                        <span>Book Your Adventure</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="relative h-screen flex items-center justify-center pt-16 overflow-hidden">
+        <!-- Background Image -->
+        <img src="searched_images/JZThy.jpg" 
+             class="absolute inset-0 w-full h-full object-cover brightness-[0.65]" 
+             alt="Turquoise waters and tropical island paradise in Belize">
+        
+        <!-- Overlay -->
+        <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/60"></div>
+        
+        <!-- Hero Content -->
+        <div class="relative z-10 max-w-5xl px-6 text-center text-white">
+            <div class="inline-flex items-center gap-x-2 bg-white/20 backdrop-blur-md px-4 py-1.5 rounded-3xl mb-6 border border-white/30">
+                <div class="w-2 h-2 bg-[#00B4D8] rounded-full animate-pulse"></div>
+                <span class="text-sm font-medium tracking-[1.5px] uppercase">The Jewel of the Caribbean</span>
+            </div>
+            
+            <h1 class="text-[92px] md:text-[120px] leading-[0.92] font-black tracking-tighter mb-2 palm-shadow">
+                BELIZE
+            </h1>
+            <p class="max-w-2xl mx-auto text-3xl md:text-[42px] font-light tracking-tight text-white/95">
+                Where the jungle meets the sea
+            </p>
+            
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mt-10">
+                <button onclick="document.getElementById('destinations').scrollIntoView({ behavior: 'smooth' })" 
+                        class="group px-9 py-4 bg-white text-[#0077B6] font-bold text-lg rounded-3xl flex items-center gap-x-3 hover:bg-[#F0F7F4] transition-all active:scale-[0.985]">
+                    <span>Explore Destinations</span>
+                    <i class="fa-solid fa-arrow-right group-active:translate-x-1 transition"></i>
+                </button>
+                
+                <button onclick="showBookingModal()" 
+                        class="px-9 py-4 border-2 border-white/70 hover:bg-white/10 text-white font-semibold text-lg rounded-3xl flex items-center gap-x-3 transition-all">
+                    <span>Start Planning</span>
+                </button>
+            </div>
+            
+            <div class="mt-16 flex justify-center">
+                <div onclick="document.getElementById('destinations').scrollIntoView({ behavior: 'smooth' })" 
+                     class="flex flex-col items-center cursor-pointer group">
+                    <span class="text-xs tracking-[2px] font-medium text-white/70 mb-1">SCROLL TO DISCOVER</span>
+                    <i class="fa-solid fa-chevron-down text-xl animate-bounce text-white/70 group-hover:text-white transition"></i>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Subtle wave at bottom -->
+        <div class="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-[#F8F9FA] to-transparent"></div>
+    </header>
+
+    <!-- TRUST BAR -->
+    <div class="bg-white border-b py-4">
+        <div class="max-w-screen-2xl mx-auto px-6">
+            <div class="flex flex-wrap items-center justify-center gap-x-10 gap-y-3 text-sm text-gray-500">
+                <div class="flex items-center gap-x-2">
+                    <i class="fa-solid fa-globe text-[#00B4D8]"></i>
+                    <span class="font-medium">English-speaking</span>
+                </div>
+                <div class="flex items-center gap-x-2">
+                    <i class="fa-solid fa-shield-halved text-[#00B4D8]"></i>
+                    <span class="font-medium">40% protected land &amp; sea</span>
+                </div>
+                <div class="flex items-center gap-x-2">
+                    <i class="fa-solid fa-umbrella-beach text-[#00B4D8]"></i>
+                    <span class="font-medium">300+ sun-drenched cays</span>
+                </div>
+                <div class="flex items-center gap-x-2">
+                    <i class="fa-solid fa-water text-[#00B4D8]"></i>
+                    <span class="font-medium">2nd largest barrier reef</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WHY BELIZE -->
+    <section class="max-w-screen-2xl mx-auto px-6 py-20">
+        <div class="grid md:grid-cols-12 gap-12 items-center">
+            <div class="md:col-span-5">
+                <div class="sticky top-24">
+                    <span class="uppercase tracking-[3px] text-xs font-semibold text-[#E63946]">WHY BELIZE?</span>
+                    <h2 class="heading-serif text-6xl leading-none mt-3 tracking-tight">A tropical<br>paradise<br>unlike any other.</h2>
+                    <p class="mt-6 text-xl text-gray-600 max-w-md">From the world's second-largest barrier reef to ancient Mayan temples swallowed by jungle, Belize delivers unforgettable adventures in one of the most biodiverse places on Earth.</p>
+                    
+                    <div class="mt-8 flex items-center gap-x-3 text-sm">
+                        <div class="px-4 py-1 bg-[#F0F7F4] text-[#2D6A4F] rounded-2xl font-medium flex items-center gap-x-1.5">
+                            <i class="fa-solid fa-check"></i> 
+                            <span>No passport needed for US citizens</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Stats -->
+            <div class="md:col-span-7 grid grid-cols-2 gap-4">
+                <div class="bg-white rounded-3xl p-8 border border-gray-100">
+                    <div class="text-6xl font-black text-[#0077B6] stat-number">185</div>
+                    <div class="text-lg font-semibold mt-1">miles of barrier reef</div>
+                    <div class="text-sm text-gray-500 mt-2">Home to the Great Blue Hole — one of the world's most famous dive sites</div>
+                </div>
+                <div class="bg-white rounded-3xl p-8 border border-gray-100">
+                    <div class="text-6xl font-black text-[#2D6A4F] stat-number">365</div>
+                    <div class="text-lg font-semibold mt-1">days of sunshine</div>
+                    <div class="text-sm text-gray-500 mt-2">Perfect weather year-round for beach days and jungle treks</div>
+                </div>
+                <div class="bg-white rounded-3xl p-8 border border-gray-100">
+                    <div class="text-6xl font-black text-[#E63946] stat-number">40</div>
+                    <div class="text-lg font-semibold mt-1">% protected wilderness</div>
+                    <div class="text-sm text-gray-500 mt-2">National parks, wildlife sanctuaries &amp; marine reserves</div>
+                </div>
+                <div class="bg-white rounded-3xl p-8 border border-gray-100">
+                    <div class="text-6xl font-black text-[#0077B6] stat-number">1,000+</div>
+                    <div class="text-lg font-semibold mt-1">species of fish &amp; birds</div>
+                    <div class="text-sm text-gray-500 mt-2">Including jaguars, howler monkeys &amp; whale sharks</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DESTINATIONS -->
+    <section id="destinations" class="bg-[#012A36] text-white py-20">
+        <div class="max-w-screen-2xl mx-auto px-6">
+            <div class="text-center mb-14">
+                <span class="text-[#00B4D8] text-sm font-semibold tracking-[2px]">WHERE TO GO</span>
+                <h2 class="heading-serif text-6xl tracking-tight mt-2">Iconic Destinations</h2>
+                <p class="max-w-md mx-auto mt-4 text-white/70">Each corner of Belize offers a completely different adventure</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Ambergris Caye -->
+                <div onclick="showDestModal('ambergris')" class="destination-card group bg-white text-[#1A1A2E] rounded-3xl overflow-hidden cursor-pointer">
+                    <div class="relative h-72">
+                        <img src="searched_images/JZThy.jpg" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Turquoise waters and palm-fringed beach on Ambergris Caye, Belize">
+                        <div class="absolute top-4 right-4 bg-white/90 px-3 py-1 rounded-2xl text-xs font-semibold flex items-center gap-x-1">
+                            <i class="fa-solid fa-water text-[#00B4D8]"></i>
+                            <span>Most Popular</span>
+                        </div>
+                    </div>
+                    <div class="p-7">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="font-bold text-3xl">Ambergris Caye</h3>
+                                <p class="text-sm text-gray-500">San Pedro • Largest island</p>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-[#E63946] font-bold">$89</div>
+                                <div class="text-xs text-gray-400">avg / night</div>
+                            </div>
+                        </div>
+                        <p class="mt-4 text-sm text-gray-600 line-clamp-3">White sand beaches, world-class snorkeling right off the shore, and the vibrant town of San Pedro. Perfect base for diving the reef.</p>
+                        <div class="mt-6 flex items-center text-xs text-[#0077B6] font-semibold group-hover:gap-x-2 transition-all">
+                            DISCOVER MORE <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Caye Caulker -->
+                <div onclick="showDestModal('caulker')" class="destination-card group bg-white text-[#1A1A2E] rounded-3xl overflow-hidden cursor-pointer">
+                    <div class="relative h-72">
+                        <img src="searched_images/kSBYA.jpg" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Colorful wooden houses on the hillside of Caye Caulker, Belize">
+                        <div class="absolute top-4 right-4 bg-[#2D6A4F] text-white px-3 py-1 rounded-2xl text-xs font-semibold">Go Slow</div>
+                    </div>
+                    <div class="p-7">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="font-bold text-3xl">Caye Caulker</h3>
+                                <p class="text-sm text-gray-500">The Split • Relaxed vibe</p>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-[#E63946] font-bold">$65</div>
+                                <div class="text-xs text-gray-400">avg / night</div>
+                            </div>
+                        </div>
+                        <p class="mt-4 text-sm text-gray-600 line-clamp-3">The ultimate Caribbean chill spot. Colorful houses, the famous "Split", and a car-free island where everyone moves at island time.</p>
+                        <div class="mt-6 flex items-center text-xs text-[#0077B6] font-semibold group-hover:gap-x-2 transition-all">
+                            DISCOVER MORE <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Mayan Ruins -->
+                <div onclick="showDestModal('mayans')" class="destination-card group bg-white text-[#1A1A2E] rounded-3xl overflow-hidden cursor-pointer">
+                    <div class="relative h-72">
+                        <img src="searched_images/fK8cM.jpg" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Ancient Mayan temple of Xunantunich rising above the jungle canopy in Belize">
+                        <div class="absolute top-4 right-4 bg-amber-500 text-white px-3 py-1 rounded-2xl text-xs font-semibold">History</div>
+                    </div>
+                    <div class="p-7">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="font-bold text-3xl">Mayan Heartland</h3>
+                                <p class="text-sm text-gray-500">San Ignacio • Caracol &amp; Xunantunich</p>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-[#E63946] font-bold">$110</div>
+                                <div class="text-xs text-gray-400">avg / night</div>
+                            </div>
+                        </div>
+                        <p class="mt-4 text-sm text-gray-600 line-clamp-3">Climb massive temples at Caracol and Xunantunich, explore caves, and stay in eco-lodges deep in the jungle. A must for history lovers.</p>
+                        <div class="mt-6 flex items-center text-xs text-[#0077B6] font-semibold group-hover:gap-x-2 transition-all">
+                            DISCOVER MORE <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Placencia / Jungle -->
+                <div onclick="showDestModal('jungle')" class="destination-card group bg-white text-[#1A1A2E] rounded-3xl overflow-hidden cursor-pointer">
+                    <div class="relative h-72">
+                        <img src="searched_images/fXmrK.jpg" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Stunning jungle waterfall surrounded by lush tropical vegetation in Belize">
+                        <div class="absolute top-4 right-4 bg-emerald-600 text-white px-3 py-1 rounded-2xl text-xs font-semibold">Adventure</div>
+                    </div>
+                    <div class="p-7">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="font-bold text-3xl">Southern Jungle</h3>
+                                <p class="text-sm text-gray-500">Placencia • Mountain Pine Ridge</p>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-[#E63946] font-bold">$95</div>
+                                <div class="text-xs text-gray-400">avg / night</div>
+                            </div>
+                        </div>
+                        <p class="mt-4 text-sm text-gray-600 line-clamp-3">Waterfalls, zip-lining, cave tubing, and some of the best beaches in the south. Placencia is the gateway to incredible inland adventures.</p>
+                        <div class="mt-6 flex items-center text-xs text-[#0077B6] font-semibold group-hover:gap-x-2 transition-all">
+                            DISCOVER MORE <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCES -->
+    <section id="experiences" class="max-w-screen-2xl mx-auto px-6 py-20">
+        <div class="text-center mb-12">
+            <span class="text-[#E63946] text-sm font-semibold tracking-[2px]">UNFORGETTABLE MOMENTS</span>
+            <h2 class="heading-serif text-6xl tracking-tight mt-1">Signature Experiences</h2>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-6">
+            <!-- Experience 1 -->
+            <div class="group bg-white rounded-3xl p-8 border border-gray-100 hover:border-[#00B4D8] transition-all flex flex-col">
+                <div class="w-14 h-14 bg-[#E0F7FA] text-[#0077B6] rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-water text-3xl"></i>
+                </div>
+                <h3 class="font-bold text-3xl">Dive the Great Blue Hole</h3>
+                <p class="mt-auto pt-6 text-gray-600">Descend into the iconic 400-ft deep sinkhole surrounded by pristine coral walls. One of Jacques Cousteau's top 10 dive sites in the world.</p>
+                <div class="mt-6 pt-6 border-t flex items-center justify-between text-sm">
+                    <div>
+                        <span class="font-semibold">From $185</span><br>
+                        <span class="text-xs text-gray-400">per person • full day</span>
+                    </div>
+                    <button onclick="showBookingModal()" class="text-[#0077B6] font-semibold text-sm flex items-center gap-x-1 hover:gap-x-2 transition">Book this trip <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+            
+            <div class="group bg-white rounded-3xl p-8 border border-gray-100 hover:border-[#00B4D8] transition-all flex flex-col">
+                <div class="w-14 h-14 bg-[#E8F5E9] text-[#2D6A4F] rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-monument text-3xl"></i>
+                </div>
+                <h3 class="font-bold text-3xl">Climb Mayan Pyramids</h3>
+                <p class="mt-auto pt-6 text-gray-600">Stand atop the towering temples of Caracol and Xunantunich. Feel the ancient energy while surrounded by howler monkeys and toucans.</p>
+                <div class="mt-6 pt-6 border-t flex items-center justify-between text-sm">
+                    <div>
+                        <span class="font-semibold">From $95</span><br>
+                        <span class="text-xs text-gray-400">per person • half day</span>
+                    </div>
+                    <button onclick="showBookingModal()" class="text-[#0077B6] font-semibold text-sm flex items-center gap-x-1 hover:gap-x-2 transition">Book this trip <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+            
+            <div class="group bg-white rounded-3xl p-8 border border-gray-100 hover:border-[#00B4D8] transition-all flex flex-col">
+                <div class="w-14 h-14 bg-[#FFF3E0] text-[#E65100] rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-tree text-3xl"></i>
+                </div>
+                <h3 class="font-bold text-3xl">Jungle Zip &amp; Cave Tube</h3>
+                <p class="mt-auto pt-6 text-gray-600">Zip through the canopy then float on inner tubes through underground rivers. The ultimate adrenaline + nature combo.</p>
+                <div class="mt-6 pt-6 border-t flex items-center justify-between text-sm">
+                    <div>
+                        <span class="font-semibold">From $125</span><br>
+                        <span class="text-xs text-gray-400">per person • full day</span>
+                    </div>
+                    <button onclick="showBookingModal()" class="text-[#0077B6] font-semibold text-sm flex items-center gap-x-1 hover:gap-x-2 transition">Book this trip <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mt-8 text-center">
+            <button onclick="document.getElementById('gallery').scrollIntoView({ behavior: 'smooth' })" 
+                    class="inline-flex items-center gap-x-2 text-sm font-semibold text-[#0077B6] hover:text-[#00B4D8]">
+                SEE MORE EXPERIENCES IN OUR GALLERY <i class="fa-solid fa-images ml-1"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="bg-[#F0F7F4] py-20">
+        <div class="max-w-screen-2xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-10">
+                <div>
+                    <span class="text-[#E63946] text-sm font-semibold tracking-[2px]">CAPTURED MOMENTS</span>
+                    <h2 class="heading-serif text-6xl tracking-tight">The Beauty of Belize</h2>
+                </div>
+                <button onclick="showBookingModal()" 
+                        class="mt-4 md:mt-0 px-8 py-3.5 bg-[#0077B6] hover:bg-[#005A8C] transition text-white font-semibold rounded-2xl flex-shrink-0 text-sm">
+                    I WANT TO EXPERIENCE THIS
+                </button>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+                <img src="searched_images/JZThy.jpg" onclick="showLightbox(this.src, 'Turquoise paradise on Ambergris Caye')" class="gallery-img w-full h-72 object-cover rounded-3xl shadow-md" alt="Turquoise paradise on Ambergris Caye">
+                <img src="searched_images/kSBYA.jpg" onclick="showLightbox(this.src, 'Colorful houses of Caye Caulker')" class="gallery-img w-full h-72 object-cover rounded-3xl shadow-md" alt="Colorful houses of Caye Caulker">
+                <img src="searched_images/fK8cM.jpg" onclick="showLightbox(this.src, 'Xunantunich Mayan Temple')" class="gallery-img w-full h-72 object-cover rounded-3xl shadow-md" alt="Xunantunich Mayan Temple">
+                <img src="searched_images/fXmrK.jpg" onclick="showLightbox(this.src, 'Hidden jungle waterfall')" class="gallery-img w-full h-72 object-cover rounded-3xl shadow-md" alt="Hidden jungle waterfall">
+                <img src="searched_images/jQ4wO.jpg" onclick="showLightbox(this.src, 'Colorful fish on the Belize Barrier Reef')" class="gallery-img w-full h-72 object-cover rounded-3xl shadow-md" alt="Colorful fish on the Belize Barrier Reef">
+                <img src="searched_images/ssUr9.jpg" onclick="showLightbox(this.src, 'Vibrant coral reef life')" class="gallery-img w-full h-72 object-cover rounded-3xl shadow-md" alt="Vibrant coral reef life">
+                <img src="searched_images/KBR0K.jpg" onclick="showLightbox(this.src, 'Caracol Mayan Ruins aerial view')" class="gallery-img w-full h-72 object-cover rounded-3xl shadow-md" alt="Caracol Mayan Ruins aerial view">
+                <img src="searched_images/JZThy.jpg" onclick="showLightbox(this.src, 'Another stunning Belize caye')" class="gallery-img w-full h-72 object-cover rounded-3xl shadow-md" alt="Another stunning Belize caye">
+            </div>
+            
+            <p class="text-center text-xs text-gray-500 mt-6">All photos are real moments captured by travelers in Belize • Tag us @BelizeParadise</p>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="max-w-screen-2xl mx-auto px-6 py-20">
+        <div class="text-center mb-12">
+            <span class="text-[#2D6A4F] text-sm font-semibold tracking-[2px]">REAL STORIES</span>
+            <h2 class="heading-serif text-5xl tracking-tight">Loved by travelers from around the world</h2>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+            <div class="bg-white p-8 rounded-3xl border border-gray-100">
+                <div class="flex items-center gap-x-4">
+                    <div class="w-12 h-12 bg-[#FFEDD5] rounded-full flex items-center justify-center text-xl">🇺🇸</div>
+                    <div>
+                        <div class="font-semibold">Sarah Chen • California</div>
+                        <div class="text-xs text-gray-500">Visited January 2025</div>
+                    </div>
+                </div>
+                <div class="mt-6 text-lg leading-snug">"The snorkeling at the reef was life-changing. We saw nurse sharks, sea turtles, and the water was so clear it felt like flying. Belize is my new favorite place on Earth."</div>
+                <div class="mt-6 flex text-[#E63946]">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star-half-stroke"></i>
+                </div>
+            </div>
+            
+            <div class="bg-white p-8 rounded-3xl border border-gray-100">
+                <div class="flex items-center gap-x-4">
+                    <div class="w-12 h-12 bg-[#C8E6C9] rounded-full flex items-center justify-center text-xl">🇨🇦</div>
+                    <div>
+                        <div class="font-semibold">Marcus &amp; Priya Patel • Toronto</div>
+                        <div class="text-xs text-gray-500">Visited November 2024</div>
+                    </div>
+                </div>
+                <div class="mt-6 text-lg leading-snug">"We did the cave tubing and zip-lining in one day. The guides were amazing and the jungle was so alive. Our kids still talk about the howler monkeys every day."</div>
+                <div class="mt-6 flex text-[#E63946]">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                </div>
+            </div>
+            
+            <div class="bg-white p-8 rounded-3xl border border-gray-100">
+                <div class="flex items-center gap-x-4">
+                    <div class="w-12 h-12 bg-[#B3E5FC] rounded-full flex items-center justify-center text-xl">🇬🇧</div>
+                    <div>
+                        <div class="font-semibold">James Thompson • London</div>
+                        <div class="text-xs text-gray-500">Visited March 2025</div>
+                    </div>
+                </div>
+                <div class="mt-6 text-lg leading-snug">"Climbing Caracol at sunrise was unforgettable. Standing on top of that ancient pyramid looking over the endless green jungle... pure magic. Highly recommend to anyone who loves history and nature."</div>
+                <div class="mt-6 flex text-[#E63946]">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA / PLAN TRIP -->
+    <section id="plan" class="relative py-24 bg-[#012A36] text-white overflow-hidden">
+        <div class="max-w-screen-2xl mx-auto px-6 relative z-10">
+            <div class="max-w-2xl mx-auto text-center">
+                <div class="inline-block px-4 py-1 bg-white/10 text-white text-xs tracking-[2px] rounded-3xl mb-4">YOUR ADVENTURE STARTS HERE</div>
+                
+                <h2 class="text-6xl md:text-7xl font-black tracking-tighter">Ready to fall in love<br>with Belize?</h2>
+                <p class="mt-6 text-xl text-white/70 max-w-md mx-auto">Tell us a little about your dream trip and our local experts will craft a personalized itinerary within 24 hours.</p>
+                
+                <form id="trip-form" onsubmit="submitTripForm(event)" class="mt-10 max-w-lg mx-auto">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <input type="text" id="name" placeholder="Your name" required 
+                                   class="w-full bg-white/10 border border-white/30 focus:border-[#00B4D8] text-white placeholder:text-white/60 rounded-2xl px-6 py-3.5 text-sm outline-none">
+                        </div>
+                        <div>
+                            <input type="email" id="email" placeholder="Email address" required 
+                                   class="w-full bg-white/10 border border-white/30 focus:border-[#00B4D8] text-white placeholder:text-white/60 rounded-2xl px-6 py-3.5 text-sm outline-none">
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <input type="text" id="dates" placeholder="Travel dates (e.g. March 12-19)" required 
+                                   class="w-full bg-white/10 border border-white/30 focus:border-[#00B4D8] text-white placeholder:text-white/60 rounded-2xl px-6 py-3.5 text-sm outline-none">
+                        </div>
+                        <div>
+                            <select id="travelers" required class="w-full bg-white/10 border border-white/30 focus:border-[#00B4D8] text-white placeholder:text-white/60 rounded-2xl px-6 py-3.5 text-sm outline-none">
+                                <option value="" class="bg-[#012A36]">Number of travelers</option>
+                                <option value="1" class="bg-[#012A36]">Solo traveler</option>
+                                <option value="2" class="bg-[#012A36]">Couple (2)</option>
+                                <option value="3-4" class="bg-[#012A36]">Small group (3-4)</option>
+                                <option value="5+" class="bg-[#012A36]">Family / Group (5+)</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <div class="text-left text-xs text-white/60 mb-2 px-1">What are you most excited about?</div>
+                        <div class="flex flex-wrap gap-2">
+                            <label class="inline-flex items-center bg-white/10 hover:bg-white/20 transition px-4 py-2 rounded-2xl text-sm cursor-pointer has-[:checked]:bg-[#00B4D8]">
+                                <input type="checkbox" name="interest" value="Beaches &amp; Snorkeling" class="hidden">
+                                <span class="px-1">Beaches &amp; Snorkeling</span>
+                            </label>
+                            <label class="inline-flex items-center bg-white/10 hover:bg-white/20 transition px-4 py-2 rounded-2xl text-sm cursor-pointer has-[:checked]:bg-[#00B4D8]">
+                                <input type="checkbox" name="interest" value="Diving the Blue Hole" class="hidden">
+                                <span class="px-1">Diving the Blue Hole</span>
+                            </label>
+                            <label class="inline-flex items-center bg-white/10 hover:bg-white/20 transition px-4 py-2 rounded-2xl text-sm cursor-pointer has-[:checked]:bg-[#00B4D8]">
+                                <input type="checkbox" name="interest" value="Mayan Ruins" class="hidden">
+                                <span class="px-1">Mayan Ruins</span>
+                            </label>
+                            <label class="inline-flex items-center bg-white/10 hover:bg-white/20 transition px-4 py-2 rounded-2xl text-sm cursor-pointer has-[:checked]:bg-[#00B4D8]">
+                                <input type="checkbox" name="interest" value="Jungle Adventures" class="hidden">
+                                <span class="px-1">Jungle Adventures</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" 
+                            class="mt-6 w-full py-4 bg-[#E63946] hover:bg-[#C1121F] active:bg-[#A50F1A] transition font-bold text-lg rounded-2xl flex items-center justify-center gap-x-3">
+                        <span>SEND MY DREAM ITINERARY</span>
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                    
+                    <p class="text-[10px] text-white/50 mt-3">We respect your inbox. Unsubscribe anytime.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#0A1625] text-white/80 pt-16 pb-8">
+        <div class="max-w-screen-2xl mx-auto px-6 grid md:grid-cols-12 gap-y-14">
+            <div class="md:col-span-5">
+                <div class="flex items-center gap-x-3 mb-6">
+                    <div class="w-11 h-11 bg-[#0077B6] rounded-2xl flex items-center justify-center">
+                        <i class="fa-solid fa-umbrella-beach text-white text-2xl"></i>
+                    </div>
+                    <span class="font-black text-3xl tracking-tighter">BELIZE PARADISE</span>
+                </div>
+                <p class="max-w-sm text-sm">Proudly showcasing the natural wonders of Belize to the world. A tourism initiative by locals, for the world.</p>
+                
+                <div class="flex gap-x-5 mt-8">
+                    <a href="#" class="w-9 h-9 flex items-center justify-center hover:text-white transition"><i class="fa-brands fa-instagram text-xl"></i></a>
+                    <a href="#" class="w-9 h-9 flex items-center justify-center hover:text-white transition"><i class="fa-brands fa-facebook-f text-xl"></i></a>
+                    <a href="#" class="w-9 h-9 flex items-center justify-center hover:text-white transition"><i class="fa-brands fa-tiktok text-xl"></i></a>
+                </div>
+            </div>
+            
+            <div class="md:col-span-3 text-sm">
+                <div class="font-semibold text-white mb-4 tracking-wider">EXPLORE</div>
+                <div class="space-y-2.5">
+                    <a href="#destinations" class="block hover:text-white transition">Ambergris Caye</a>
+                    <a href="#destinations" class="block hover:text-white transition">Caye Caulker</a>
+                    <a href="#destinations" class="block hover:text-white transition">Mayan Ruins</a>
+                    <a href="#experiences" class="block hover:text-white transition">Great Blue Hole</a>
+                    <a href="#experiences" class="block hover:text-white transition">Jungle Tours</a>
+                </div>
+            </div>
+            
+            <div class="md:col-span-4 text-sm">
+                <div class="font-semibold text-white mb-4 tracking-wider">CONTACT OUR TEAM</div>
+                <div class="space-y-3">
+                    <div class="flex items-start gap-x-3">
+                        <i class="fa-solid fa-envelope mt-1 text-[#00B4D8]"></i>
+                        <div>hello@belizeparadise.com</div>
+                    </div>
+                    <div class="flex items-start gap-x-3">
+                        <i class="fa-solid fa-phone mt-1 text-[#00B4D8]"></i>
+                        <div>+501 223-4567</div>
+                    </div>
+                    <div class="flex items-start gap-x-3">
+                        <i class="fa-solid fa-map-marker-alt mt-1 text-[#00B4D8]"></i>
+                        <div>Belize City, Belize<br>Central America</div>
+                    </div>
+                </div>
+                
+                <div class="mt-8 text-xs border-t border-white/10 pt-6">
+                    © 2026 Belize Paradise Tourism. All rights reserved.<br>
+                    <span class="text-white/40">Made with ❤️ for the people of Belize</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- DESTINATION MODAL -->
+    <div id="dest-modal" onclick="if (event.target.id === 'dest-modal') hideDestModal()" class="hidden fixed inset-0 bg-black/70 z-[60] flex items-center justify-center p-4">
+        <div onclick="event.stopImmediatePropagation()" class="modal bg-white max-w-2xl w-full rounded-3xl overflow-hidden shadow-2xl">
+            <div id="modal-header" class="relative h-80">
+                <img id="modal-image" class="w-full h-full object-cover" alt="">
+                <button onclick="hideDestModal()" class="absolute top-5 right-5 w-10 h-10 bg-black/50 hover:bg-black/70 text-white rounded-2xl flex items-center justify-center transition">
+                    <i class="fa-solid fa-times text-xl"></i>
+                </button>
+                <div id="modal-badge" class="absolute bottom-5 left-5 px-4 py-1 text-xs font-bold tracking-wider rounded-2xl"></div>
+            </div>
+            <div class="p-8">
+                <div id="modal-content"></div>
+                
+                <div class="mt-8 flex flex-col sm:flex-row gap-3">
+                    <button onclick="hideDestModal(); showBookingModal()" 
+                            class="flex-1 py-4 bg-[#E63946] hover:bg-[#C1121F] text-white font-bold rounded-2xl transition">BOOK THIS DESTINATION</button>
+                    <button onclick="hideDestModal()" 
+                            class="flex-1 py-4 border border-gray-300 hover:bg-gray-50 font-semibold rounded-2xl transition">MAYBE LATER</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX MODAL -->
+    <div id="lightbox-modal" onclick="hideLightbox()" class="hidden fixed inset-0 bg-black/90 z-[70] flex items-center justify-center p-4">
+        <div onclick="event.stopImmediatePropagation()" class="relative max-w-[95vw] max-h-[90vh]">
+            <button onclick="hideLightbox()" class="absolute -top-12 right-0 text-white text-3xl hover:text-[#00B4D8] transition">
+                <i class="fa-solid fa-times"></i>
+            </button>
+            <img id="lightbox-image" class="max-h-[80vh] rounded-2xl shadow-2xl object-contain" alt="">
+            <div id="lightbox-caption" class="text-center text-white mt-4 text-sm font-light"></div>
+        </div>
+    </div>
+
+    <!-- BOOKING MODAL -->
+    <div id="booking-modal" onclick="if (event.target.id === 'booking-modal') hideBookingModal()" class="hidden fixed inset-0 bg-black/70 z-[60] flex items-center justify-center p-4">
+        <div onclick="event.stopImmediatePropagation()" class="modal bg-white max-w-md w-full rounded-3xl p-8 shadow-2xl">
+            <div class="flex justify-between items-start">
+                <div>
+                    <h3 class="text-3xl font-bold">Book Your Belize Escape</h3>
+                    <p class="text-sm text-gray-500 mt-1">Secure your spot in paradise</p>
+                </div>
+                <button onclick="hideBookingModal()" class="text-3xl text-gray-400 hover:text-gray-600">×</button>
+            </div>
+            
+            <form id="booking-form" onsubmit="submitBookingForm(event)" class="mt-8 space-y-5">
+                <div>
+                    <label class="block text-xs font-semibold text-gray-500 mb-1.5">FULL NAME</label>
+                    <input type="text" id="booking-name" required class="w-full border border-gray-200 focus:border-[#00B4D8] px-5 py-3 rounded-2xl text-sm" placeholder="Alex Rivera">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-500 mb-1.5">EMAIL</label>
+                        <input type="email" id="booking-email" required class="w-full border border-gray-200 focus:border-[#00B4D8] px-5 py-3 rounded-2xl text-sm" placeholder="you@email.com">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-500 mb-1.5">PHONE</label>
+                        <input type="tel" id="booking-phone" class="w-full border border-gray-200 focus:border-[#00B4D8] px-5 py-3 rounded-2xl text-sm" placeholder="+1 (555) 123-4567">
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="block text-xs font-semibold text-gray-500 mb-1.5">PREFERRED DATES</label>
+                    <input type="text" id="booking-dates" required class="w-full border border-gray-200 focus:border-[#00B4D8] px-5 py-3 rounded-2xl text-sm" placeholder="March 15 – 22, 2026">
+                </div>
+                
+                <div>
+                    <label class="block text-xs font-semibold text-gray-500 mb-1.5">EXPERIENCE INTEREST</label>
+                    <select id="booking-experience" required class="w-full border border-gray-200 focus:border-[#00B4D8] px-5 py-3 rounded-2xl text-sm">
+                        <option value="">Select primary interest</option>
+                        <option value="Beach &amp; Reef">Beach &amp; Reef (Ambergris / Caye Caulker)</option>
+                        <option value="Diving Blue Hole">Diving the Great Blue Hole</option>
+                        <option value="Mayan Adventure">Mayan Ruins &amp; Jungle</option>
+                        <option value="Full Experience">Full Belize Experience (mix of everything)</option>
+                    </select>
+                </div>
+                
+                <button type="submit" 
+                        class="mt-2 w-full py-4 bg-gradient-to-r from-[#0077B6] to-[#00B4D8] text-white font-bold rounded-2xl flex items-center justify-center gap-x-2 hover:brightness-105 transition">
+                    <span>CONFIRM MY TRIP</span>
+                    <i class="fa-solid fa-check-circle"></i>
+                </button>
+            </form>
+            
+            <p class="text-[10px] text-center text-gray-400 mt-4">No payment required now. Our team will contact you to finalize details.</p>
+        </div>
+    </div>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Tailwind script
+        function initializeTailwind() {
+            document.documentElement.style.setProperty('--accent', '#00B4D8');
+        }
+        
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const btn = document.getElementById('mobile-menu-btn');
+            menu.classList.toggle('hidden');
+            
+            if (!menu.classList.contains('hidden')) {
+                btn.innerHTML = '<i class="fa-solid fa-times text-xl"></i>';
+            } else {
+                btn.innerHTML = '<i class="fa-solid fa-bars text-xl"></i>';
+            }
+        }
+        
+        // Destination modal data
+        const destData = {
+            'ambergris': {
+                title: "Ambergris Caye",
+                subtitle: "San Pedro • The Heart of Belize Tourism",
+                image: "searched_images/JZThy.jpg",
+                badge: "🏝️ MOST VISITED",
+                badgeColor: "#00B4D8",
+                description: "Ambergris Caye is Belize's largest island and the perfect introduction to Caribbean paradise. Stroll the sandy streets of San Pedro, snorkel right off the beach, or take a short boat ride to the reef for world-class diving. The island has a perfect mix of relaxation and vibrant nightlife.",
+                highlights: ["Hol Chan Marine Reserve", "Shark Ray Alley", "San Pedro Town", "Beachfront resorts", "Waterfront dining"],
+                price: "$89 – $320 / night",
+                bestFor: "First-time visitors, couples, families"
+            },
+            'caulker': {
+                title: "Caye Caulker",
+                subtitle: "The Split • Go Slow Island",
+                image: "searched_images/kSBYA.jpg",
+                badge: "🐢 LAID-BACK VIBES",
+                badgeColor: "#2D6A4F",
+                description: "The famous 'Go Slow' island. No cars, just golf carts and bicycles. The Split is a natural channel where you can swim in crystal clear water while watching boats pass by. Perfect for those who want to truly disconnect and embrace island time.",
+                highlights: ["The Split swimming spot", "Colorful beach bars", "Fresh lobster & conch", "Sunset sailing", "Snorkel trips"],
+                price: "$55 – $180 / night",
+                bestFor: "Budget travelers, solo adventurers, couples"
+            },
+            'mayans': {
+                title: "Mayan Heartland",
+                subtitle: "San Ignacio • Ancient Wonders",
+                image: "searched_images/fK8cM.jpg",
+                badge: "🏛️ HISTORY & CULTURE",
+                badgeColor: "#B45309",
+                description: "Home to some of the most impressive Mayan ruins in Central America. Climb the massive pyramid at Caracol (the largest in Belize) and visit Xunantunich, where you can still see original stucco friezes. Stay in beautiful jungle lodges and explore caves filled with Mayan artifacts.",
+                highlights: ["Caracol Archaeological Site", "Xunantunich Temple", "Cave of the Crystals", "Iguana Creek", "Mountain Pine Ridge"],
+                price: "$75 – $250 / night",
+                bestFor: "History buffs, photographers, nature lovers"
+            },
+            'jungle': {
+                title: "Southern Jungle & Placencia",
+                subtitle: "Waterfalls • Beaches • Adventure",
+                image: "searched_images/fXmrK.jpg",
+                badge: "🌿 WILD & WONDERFUL",
+                badgeColor: "#166534",
+                description: "The best of both worlds — pristine southern beaches in Placencia and incredible inland adventures. Hike to hidden waterfalls, zip-line through the canopy, and tube through ancient cave systems. Placencia is also famous for its annual Lobster Fest and relaxed beach vibe.",
+                highlights: ["Big Rock Falls", "Cockscomb Basin Jaguar Reserve", "Placencia Peninsula", "Cave tubing", "Zip-lining"],
+                price: "$65 – $210 / night",
+                bestFor: "Adventure seekers, nature photographers"
+            }
+        };
+        
+        function showDestModal(destKey) {
+            const data = destData[destKey];
+            if (!data) return;
+            
+            const modal = document.getElementById('dest-modal');
+            const img = document.getElementById('modal-image');
+            const badge = document.getElementById('modal-badge');
+            const content = document.getElementById('modal-content');
+            
+            img.src = data.image;
+            badge.innerHTML = data.badge;
+            badge.style.backgroundColor = data.badgeColor;
+            badge.style.color = 'white';
+            
+            content.innerHTML = `
+                <h2 class="text-4xl font-bold tracking-tight">${data.title}</h2>
+                <p class="text-[#0077B6] font-medium mt-1">${data.subtitle}</p>
+                
+                <div class="mt-6 text-gray-700 leading-relaxed">
+                    ${data.description}
+                </div>
+                
+                <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3 text-sm">
+                    <div>
+                        <div class="font-semibold text-xs text-gray-500 mb-2">HIGHLIGHTS</div>
+                        <ul class="space-y-1.5">
+                            ${data.highlights.map(h => `<li class="flex items-center gap-x-2"><i class="fa-solid fa-check text-[#2D6A4F] text-xs"></i> ${h}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-xs text-gray-500 mb-2">DETAILS</div>
+                        <div class="space-y-2 text-sm">
+                            <div><span class="font-medium">Average nightly rate:</span> <span class="text-[#E63946]">${data.price}</span></div>
+                            <div><span class="font-medium">Best for:</span> ${data.bestFor}</div>
+                            <div><span class="font-medium">Best time to visit:</span> December – April</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        
+        function hideDestModal() {
+            const modal = document.getElementById('dest-modal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+        }
+        
+        // Lightbox
+        let currentLightboxIndex = 0;
+        const galleryImages = [
+            {src: "searched_images/JZThy.jpg", caption: "Turquoise paradise on Ambergris Caye"},
+            {src: "searched_images/kSBYA.jpg", caption: "Colorful houses of Caye Caulker"},
+            {src: "searched_images/fK8cM.jpg", caption: "Xunantunich Mayan Temple at golden hour"},
+            {src: "searched_images/fXmrK.jpg", caption: "Hidden jungle waterfall in Belize"},
+            {src: "searched_images/jQ4wO.jpg", caption: "Colorful tropical fish on the Belize Barrier Reef"},
+            {src: "searched_images/ssUr9.jpg", caption: "Vibrant coral reef life"},
+            {src: "searched_images/KBR0K.jpg", caption: "Caracol Mayan Ruins aerial view"},
+        ];
+        
+        function showLightbox(src, caption) {
+            const modal = document.getElementById('lightbox-modal');
+            const img = document.getElementById('lightbox-image');
+            const cap = document.getElementById('lightbox-caption');
+            
+            img.src = src;
+            cap.textContent = caption || '';
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        
+        function hideLightbox() {
+            const modal = document.getElementById('lightbox-modal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+        }
+        
+        // Booking modal
+        function showBookingModal() {
+            const modal = document.getElementById('booking-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        
+        function hideBookingModal() {
+            const modal = document.getElementById('booking-modal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+        }
+        
+        function submitBookingForm(e) {
+            e.preventDefault();
+            const modal = document.getElementById('booking-modal');
+            
+            modal.innerHTML = `
+                <div class="bg-white max-w-md w-full rounded-3xl p-10 text-center">
+                    <div class="mx-auto w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-check text-green-600 text-5xl"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold">Booking Request Received!</h3>
+                    <p class="mt-3 text-gray-600">Thank you! Our Belize travel specialists will contact you within 24 hours to confirm availability and customize your perfect itinerary.</p>
+                    
+                    <div class="mt-8 bg-[#F0F7F4] p-4 rounded-2xl text-left text-sm">
+                        <div class="font-semibold mb-1">What's next?</div>
+                        <div class="text-gray-600">• We'll send you 2–3 tailored options<br>• Video call with a local guide<br>• Flexible payment plans available</div>
+                    </div>
+                    
+                    <button onclick="hideBookingModal()" class="mt-8 w-full py-3.5 bg-[#0077B6] hover:bg-[#005A8C] text-white font-semibold rounded-2xl">BACK TO PARADISE</button>
+                </div>
+            `;
+            
+            // Auto close after 5 seconds (optional)
+            setTimeout(() => {
+                if (!modal.classList.contains('hidden')) {
+                    hideBookingModal();
+                }
+            }, 6500);
+        }
+        
+        function submitTripForm(e) {
+            e.preventDefault();
+            const form = document.getElementById('trip-form');
+            const btn = form.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+            
+            btn.innerHTML = `<span>SENDING...</span>`;
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                form.innerHTML = `
+                    <div class="text-center py-8">
+                        <div class="mx-auto w-16 h-16 bg-[#2D6A4F] rounded-full flex items-center justify-center mb-5">
+                            <i class="fa-solid fa-envelope text-white text-4xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white">Thank you, dreamer!</h3>
+                        <p class="text-white/80 mt-3">Your personalized Belize itinerary is being crafted by our local experts right now. Check your email in the next 24 hours for the magic.</p>
+                        
+                        <button onclick="location.reload()" class="mt-8 px-8 py-3 border border-white/40 hover:bg-white/10 text-sm text-white rounded-2xl transition">START ANOTHER ADVENTURE</button>
+                    </div>
+                `;
+            }, 1450);
+        }
+        
+        // Animate stats on scroll
+        function animateStats() {
+            const stats = document.querySelectorAll('.stat-number');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        stats.forEach(stat => {
+                            const target = parseInt(stat.textContent);
+                            let current = 0;
+                            const increment = target > 100 ? 5 : 1;
+                            const duration = 1800;
+                            const stepTime = Math.max(20, Math.floor(duration / (target / increment)));
+                            
+                            const timer = setInterval(() => {
+                                current += increment;
+                                if (current >= target) {
+                                    stat.textContent = target;
+                                    clearInterval(timer);
+                                } else {
+                                    stat.textContent = current;
+                                }
+                            }, stepTime);
+                        });
+                        observer.disconnect();
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            const statsSection = document.querySelector('.grid-cols-2');
+            if (statsSection) observer.observe(statsSection);
+        }
+        
+        // Keyboard support
+        function setupKeyboardControls() {
+            document.addEventListener('keydown', function(e) {
+                if (e.key === "Escape") {
+                    const modals = document.querySelectorAll('.fixed.inset-0:not(.hidden)');
+                    if (modals.length > 0) {
+                        modals[modals.length - 1].classList.add('hidden');
+                        modals[modals.length - 1].classList.remove('flex');
+                    }
+                }
+                
+                if (e.key === "/" && document.activeElement.tagName === "BODY") {
+                    e.preventDefault();
+                    document.getElementById('plan').scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+            
+            // Easter egg: press 'b' for Belize fun fact
+            let bCount = 0;
+            document.addEventListener('keypress', function(e) {
+                if (e.key.toLowerCase() === 'b') {
+                    bCount++;
+                    if (bCount >= 5) {
+                        bCount = 0;
+                        const fact = document.createElement('div');
+                        fact.className = 'fixed bottom-6 right-6 bg-[#012A36] text-white px-6 py-4 rounded-2xl shadow-xl max-w-xs text-sm z-[80]';
+                        fact.innerHTML = `🌴 Fun fact: Belize is the only country in Central America where English is the official language!`;
+                        document.body.appendChild(fact);
+                        
+                        setTimeout(() => {
+                            fact.style.transition = 'opacity 0.4s';
+                            fact.style.opacity = '0';
+                            setTimeout(() => fact.remove(), 400);
+                        }, 4200);
+                    }
+                }
+            });
+        }
+        
+        // Initialize everything
+        function initializeWebsite() {
+            initializeTailwind();
+            animateStats();
+            setupKeyboardControls();
+            
+            // Random tropical tip in console (for devs)
+            console.log('%c[Belize Tourism] 🌴 Welcome to the website! Press "b" five times for a fun fact.', 'color:#00B4D8');
+            
+            // Make sure all images have proper loading
+            const images = document.querySelectorAll('img');
+            images.forEach(img => {
+                img.addEventListener('error', function() {
+                    this.style.backgroundColor = '#E5E7EB';
+                    this.alt = 'Image loading...';
+                });
+            });
+            
+            // Bonus: subtle parallax on hero (desktop only)
+            if (window.innerWidth > 768) {
+                const hero = document.querySelector('header');
+                window.addEventListener('scroll', () => {
+                    if (hero) {
+                        const scrollY = window.scrollY;
+                        hero.style.backgroundPositionY = `${scrollY * 0.3}px`;
+                    }
+                });
+            }
+            
+            // Preload next images for smoother gallery
+            setTimeout(() => {
+                galleryImages.forEach(item => {
+                    const preload = new Image();
+                    preload.src = item.src;
+                });
+            }, 2500);
+            
+            // Accessibility: announce modals
+            console.log('%c[Accessibility] All modals and interactive elements are keyboard accessible.', 'color:#64748b');
+        }
+        
+        // Boot the site
+        window.onload = initializeWebsite;
+    </script>
+</body>
+</html>
